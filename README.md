@@ -1,12 +1,67 @@
 # Rustify
 
+**[English](#english) · [Русский](#русский)**
+
+---
+
+<a id="english"></a>
+
+## Rustify (English)
+
+A lightweight native Spotify desktop client written in **Rust** (`iced 0.13` + WGPU + native audio playback via Spotify Soloist + DJ Mix Mode + Discord Rich Presence with live lyrics) with full **English** and **Russian** UI localization.
+
+> Unofficial client; not affiliated with Spotify. All trademarks and media belong to their respective owners.
+
+### Key Features
+
+- **Native Rust UI (`iced` + WGPU MSAA):** fast frameless Spotify Desktop-inspired interface, smooth animations, and 3D cover parallax in Lightbox.
+- **3-Step Setup Wizard + Language Switcher (`EN` / `RU`):** guided onboarding right on the login screen:
+  1. Connect your **Spotify Client ID** (one-click copy for Redirect URI `rustify://callback`).
+  2. Sign in via system browser using **OAuth PKCE** (`rustify://callback`).
+  3. Configure native **Soloist API Key** audio playback, optional local proxy, and **Discord RPC**.
+- **Home, Made For You, Top Tracks 2026 & Recommended Stations:** personalized Daily Mixes, Wrapped / Top Tracks 2026, stations based on your artists and tracks, server-backed collections, and podcasts.
+- **Search Playlists (`Spotify Embed` fallback):** loads exact tracklists for third-party public playlists even under 2026 Development Mode restrictions (`403` on `/tracks`).
+- **DJ Mix Mode & DSP Engine (`mix_dsp.rs`):** Camelot Wheel and BPM beatmatching, transition visualizer (`TransitionWaveCanvas`), filters, EQ, and echo — available on **mixes, playlists, artist pages, and albums**.
+- **Synchronized Lyrics & Music Videos:** line-by-line and word-by-word karaoke highlighting, sync offset calibration, and video mode.
+- **Built-in Discord Rich Presence (`discord_rpc.rs`):** auto-connects to desktop Discord via Named Pipe (`\\.\pipe\discord-ipc-0..9`), displaying album cover art, live lyric lines (`♪ ...`), playback progress, and a **Download Rustify** GitHub link button.
+- **Windows SMTC Media Keys (`media_keys.rs`).**
+
+### Quick Start (Windows)
+
+#### Prebuilt Release
+1. Download `rustify-v0.1.0-windows-x64.zip` from **Releases** and extract `rustify.exe`.
+2. On first launch, choose **English** or **Русский** at the top of the setup screen and follow the **3-step Setup Wizard**:
+   - In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) *(Spotify requires an active Premium subscription to create a Dev app)*, create an app with Redirect URI `rustify://callback` and **Web API** checked.
+   - Paste your **Client ID** in Step 1, then click **Log in with Spotify** in Step 2.
+   - In Step 3, optionally add your **Soloist API Key** (for direct in-app audio playback) and a local proxy (if you are not using a system VPN).
+
+> **Discord RPC note:** run Discord without Administrator privileges (or run `rustify.exe` as Administrator as well), otherwise Windows blocks access to `\\.\pipe\discord-ipc-0`.  
+> All settings and tokens are stored strictly locally in `%APPDATA%\rustify\config.json` and are never included in the repository.
+
+#### Build from Source
+Requires **Rust** (`stable`, MSVC toolchain on Windows):
+
+```powershell
+cargo test --release --locked
+cargo build --release --locked
+```
+
+Built binary: `target\release\rustify.exe`.
+
+### License
+[MIT](LICENSE)
+
+---
+
+<a id="русский"></a>
+
+## Rustify (Русский)
+
 Лёгкий нативный десктопный клиент для Spotify на **Rust** (`iced 0.13` + WGPU + нативный звук через Spotify Soloist + DJ Mix Mode + Discord Rich Presence с живыми текстами песен) с полной поддержкой **Русского** и **English** интерфейса.
 
 > Неофициальный клиент; проект не аффилирован со Spotify. Товарные знаки и медиаданные принадлежат их правообладателям.
 
----
-
-## Основные возможности
+### Основные возможности
 
 - **Нативный Rust UI (`iced` + WGPU MSAA):** быстрый фреймлесс-интерфейс в стиле Spotify Desktop, плавные 60fps-анимации и 3D-параллакс обложек в Lightbox.
 - **Пошаговая настройка (3 шага) + выбор языка (`RU` / `EN`):** встроенный мастер настройки прямо на экране входа:
@@ -17,14 +72,12 @@
 - **Плейлисты из поиска (`Spotify Embed` фолбэк):** точная загрузка треклистов сторонних публичных плейлистов даже при ограничениях 2026 Development Mode (`403` на `/tracks`).
 - **DJ Mix Mode & DSP-движок (`mix_dsp.rs`):** сведение по Camelot Wheel и BPM, визуализация переходов (`TransitionWaveCanvas`), фильтры, эквализация и эхо — доступно **для миксов, плейлистов, страниц артистов и альбомов**.
 - **Синхронизированный текст и клипы:** построчная и пословная подсветка караоке, компенсация задержки и видеорежим.
-- **Встроенный Discord Rich Presence (`discord_rpc.rs`):** автоматическое подключение к десктопному Discord через Named Pipe (`\\.\pipe\discord-ipc-0..9`), отображение обложки, текущей строки текста песни (`♪ ...`) и кнопки **Rustify** со ссылкой на GitHub.
+- **Встроенный Discord Rich Presence (`discord_rpc.rs`):** автоматическое подключение к десктопному Discord через Named Pipe (`\\.\pipe\discord-ipc-0..9`), отображение обложки, текущей строки текста песни (`♪ ...`), полосы воспроизведения и кнопки **Download Rustify** со ссылкой на GitHub.
 - **Медиа-клавиши Windows SMTC (`media_keys.rs`).**
 
----
+### Быстрый старт (Windows)
 
-## Быстрый старт (Windows)
-
-### Готовая сборка
+#### Готовая сборка
 1. Скачайте `rustify-v0.1.0-windows-x64.zip` из раздела **Releases** и распакуйте `rustify.exe`.
 2. При первом запуске выберите язык (**Русский** / **English**) и пройдите **3 шага настройки**:
    - В [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) *(Spotify требует активную подписку Premium для создания Dev-приложения)* создайте app с Redirect URI `rustify://callback` и отмеченным `Web API`.
@@ -34,7 +87,7 @@
 > **Примечание по Discord RPC:** запускайте Discord без прав администратора (либо запускайте `rustify.exe` тоже от администратора), иначе Windows заблокирует доступ к `\\.\pipe\discord-ipc-0`.  
 > Все ваши настройки и токены хранятся только локально в `%APPDATA%\rustify\config.json` и не попадают в репозиторий.
 
-### Сборка из исходников
+#### Сборка из исходников
 Требуется установленный **Rust** (`stable`, MSVC toolchain на Windows):
 
 ```powershell
@@ -44,16 +97,5 @@ cargo build --release --locked
 
 Готовый файл: `target\release\rustify.exe`.
 
----
-
-## English Quick Start
-
-1. Download `rustify-v0.1.0-windows-x64.zip` from **Releases** and run `rustify.exe`.
-2. Pick **English** or **Русский** at the top of the setup screen and follow the built-in **3-step Setup Wizard**:
-   - **Step 1:** Create an app in Spotify Developer Dashboard (requires Spotify Premium) with Redirect URI `rustify://callback` and `Web API` checked, then paste your **Client ID**.
-   - **Step 2:** Click **Log in with Spotify** and accept the browser prompt to return to Rustify.
-   - **Step 3:** Optionally add your **Soloist API Key** (native in-app audio) and proxy (if not using a system VPN).
-3. If Discord is running **As Administrator**, uncheck *Run as administrator* on Discord (or run Rustify as Admin) so Rich Presence can connect to `\\.\pipe\discord-ipc-0`.
-
-## License
+### Лицензия
 [MIT](LICENSE)

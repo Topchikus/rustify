@@ -1,5 +1,7 @@
 # Rustify
 
+![logo](docs/assets/logo.png)
+
 **[English](#english) · [Русский](#русский)**
 
 ---

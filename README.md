@@ -10,7 +10,35 @@
 
 A lightweight native Spotify desktop client written in **Rust** (`iced 0.13` + WGPU + native audio playback via Spotify Soloist + DJ Mix Mode + Discord Rich Presence with live lyrics) with full **English** and **Russian** UI localization.
 
+**Why Rustify?** This program was built to improve performance and keep Spotify genuinely lightweight — **a music player should give you music, not bog down your computer.** Instead of shipping heavy Chromium/Electron multi-process overhead, Rustify runs as a single fast native binary.
+
 > Unofficial client; not affiliated with Spotify. All trademarks and media belong to their respective owners.
+
+### Performance: Before & After
+
+| Client | Processes | CPU | RAM | Disk |
+| --- | --- | --- | --- | --- |
+| **Official Spotify (Before)** | 7 processes (`Spotify (7)`) | `7.1%` | `774.0 MB` | `0.2 MB/s` |
+| **Rustify (After)** | 1 native process (`rustify.exe`) | `0.3%` | `201.5 MB` | `0 MB/s` |
+
+**Before (Official Spotify):**
+
+![Official Spotify Task Manager usage](docs/screenshots/before-spotify-taskmgr.png)
+
+**After (Rustify):**
+
+![Rustify Task Manager usage](docs/screenshots/after-rustify-taskmgr.png)
+
+### Screenshots
+
+**Home, Made For You & Now Playing**
+![Rustify Home View](docs/screenshots/app-home.jpg)
+
+**DJ Mix Mode, Camelot Key Matching & Transition Editor**
+![Rustify DJ Mix Mode](docs/screenshots/app-dj-mix.jpg)
+
+**Synchronized Live Lyrics**
+![Rustify Live Lyrics](docs/screenshots/app-lyrics.jpg)
 
 ### Key Features
 
@@ -59,7 +87,35 @@ Built binary: `target\release\rustify.exe`.
 
 Лёгкий нативный десктопный клиент для Spotify на **Rust** (`iced 0.13` + WGPU + нативный звук через Spotify Soloist + DJ Mix Mode + Discord Rich Presence с живыми текстами песен) с полной поддержкой **Русского** и **English** интерфейса.
 
+**Зачем создан Rustify?** Данная программа создана в целях улучшения производительности и лёгкости Spotify — **ведь программа должна давать музыку, а не нагружать компьютер.** Вместо тяжёлых фоновых процессов Chromium/Electron клиент работает как один быстрый нативный процесс.
+
 > Неофициальный клиент; проект не аффилирован со Spotify. Товарные знаки и медиаданные принадлежат их правообладателям.
+
+### Производительность: До и После
+
+| Клиент | Процессы | ЦП (CPU) | Память (RAM) | Диск |
+| --- | --- | --- | --- | --- |
+| **Официальный Spotify (До)** | 7 процессов (`Spotify (7)`) | `7,1%` | `774,0 МБ` | `0,2 МБ/с` |
+| **Rustify (После)** | 1 нативный процесс (`rustify.exe`) | `0,3%` | `201,5 МБ` | `0 МБ/с` |
+
+**До (официальный Spotify):**
+
+![Нагрузка официального Spotify в Диспетчере задач](docs/screenshots/before-spotify-taskmgr.png)
+
+**После (Rustify):**
+
+![Нагрузка Rustify в Диспетчере задач](docs/screenshots/after-rustify-taskmgr.png)
+
+### Скриншоты интерфейса
+
+**Главная, подборки «Только для тебя» и панель «Сейчас играет»**
+![Главный экран Rustify](docs/screenshots/app-home.jpg)
+
+**DJ Mix Mode, подбор по Camelot / BPM и редактор переходов**
+![DJ Mix Mode в Rustify](docs/screenshots/app-dj-mix.jpg)
+
+**Синхронизированный текст песен**
+![Текст песен в Rustify](docs/screenshots/app-lyrics.jpg)
 
 ### Основные возможности
 

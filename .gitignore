@@ -1,0 +1,15 @@
+# Build outputs
+/target/
+/dist/
+**/*.rs.bk
+*.pdb
+*.log
+
+# User runtime / credentials (never commit personal tokens)
+config.json
+*.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
